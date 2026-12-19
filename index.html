@@ -1,109 +1,306 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gemini ရာထူးဝင်ခွင့်သင်တန်း</title>
-<meta name="description" content="Gemini Academy - Online Learning Platform for UCSB Examination Preparation">
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gemini ရာထူးဝင်ခွင့်သင်တန်း</title>
+    <meta name="description" content="Gemini Academy - Online Learning Platform for UCSB Examination Preparation">
+    <meta name="theme-color" content="#102344">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
+
 <header class="navbar">
-  <a href="#home" class="logo">
-    <img src="gemini-logo.png" alt="Gemini Logo">
-    <div class="logo-text"><h2>Gemini</h2><small>ရာထူးဝင်ခွင့်သင်တန်း</small></div>
-  </a>
-  <nav class="main-navigation">
-    <a href="#home">Home</a><a href="#learning">Courses</a><a href="#progress-section">My Progress</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="navbar-info">🏆 XP: <strong id="total-xp">0</strong></div>
-  <div class="auth-buttons" id="auth-buttons">
-    <a href="login.html" class="login-btn">🔐 Student Login</a>
-    <a href="register.html" class="register-btn">📝 Register</a>
-  </div>
+    <a href="#home" class="logo">
+        <img src="gemini-logo.png" alt="Gemini Logo">
+        <div class="logo-text">
+            <h2>Gemini</h2>
+            <small>ရာထူးဝင်ခွင့်သင်တန်း</small>
+        </div>
+    </a>
+
+    <nav class="main-navigation">
+        <a href="#home">Home</a>
+        <a href="#learning">Courses</a>
+        <a href="#progress-section">My Progress</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="navbar-info">
+        🏆 XP: <strong id="total-xp">0</strong>
+    </div>
+
+    <div class="auth-buttons" id="auth-buttons">
+        <a href="login.html" class="login-btn">🔐 Student Login</a>
+        <a href="register.html" class="register-btn">📝 Register</a>
+    </div>
 </header>
 
 <main class="container">
-<section id="chapter-screen">
-  <div class="hero-section" id="home">
-    <div class="hero-content">
-      <p class="hero-label">✦ WELCOME TO GEMINI ရာထူးဝင်ခွင့်သင်တန်း</p>
-      <h1>Gemini ရာထူးဝင်ခွင့်သင်တန်း<br><span>လေ့ကျင့်ရန် Objectives များ</span></h1>
-      <p class="hero-description">ရာထူးဝင်ခွင့်စာမေးပွဲအတွက် စနစ်တကျ လေ့လာလေ့ကျင့်နိုင်သော Online Learning Platform</p>
-      <div class="hero-buttons">
-        <a href="#learning" class="hero-primary-button">Get Started →</a>
-        <a href="#features" class="hero-secondary-button">Explore Learning</a>
-      </div>
-    </div>
-    <div class="hero-logo"><img src="gemini-logo.png" alt="Gemini Academy"></div>
-  </div>
 
-  <section class="dashboard-section" id="features">
-    <div class="dashboard-grid">
-      <a href="#learning" class="dashboard-card"><div class="dashboard-icon blue-icon">📚</div><h3>Learning Chapters</h3><p>သင်ခန်းစာများကို စနစ်တကျ လေ့လာပါ။</p><span class="card-link">Explore Chapters →</span></a>
-      <a href="#progress-section" class="dashboard-card"><div class="dashboard-icon cyan-icon">📊</div><h3>Learning Progress</h3><p>မိမိ၏ လေ့လာမှုတိုးတက်မှုကို စစ်ဆေးပါ။</p><span class="card-link">View Progress →</span></a>
-    </div>
-  </section>
+    <!-- CHAPTER SCREEN -->
+    <section id="chapter-screen">
 
-  <section class="progress-card" id="progress-section">
-    <div class="progress-heading"><div><p class="section-label">YOUR PERFORMANCE</p><h3>Your Learning Progress</h3></div><span id="overall-count">0 / 0 Chapters</span></div>
-    <div class="progress-track"><div id="overall-bar" class="progress-fill"></div></div>
-    <p class="progress-description">Keep learning and complete your chapters to improve your performance.</p>
-  </section>
+        <!-- HERO -->
+        <section class="hero-section" id="home">
 
-  <section class="learning-section" id="learning">
-    <div class="section-heading">
-      <div><p class="section-label">YOUR LEARNING PATH</p><h2>သင်ခန်းစာများ</h2><p class="section-description">Select a chapter and start learning.</p></div>
-      <span class="learning-badge">📖 ONLINE COURSES</span>
-    </div>
-    <p id="access-notice" role="status" style="margin:0 0 16px"></p>
-    <div id="chapter-list" class="chapter-grid"></div>
-  </section>
-</section>
+            <div class="hero-content">
+                <p class="hero-label">
+                    ✦ WELCOME TO GEMINI ACADEMY
+                </p>
 
-<section id="quiz-screen" class="hidden">
-  <div class="quiz-header">
-    <button class="back-button" onclick="backToChapters()">← Chapters</button>
-    <h2 id="quiz-chapter-name">Chapter</h2><span id="question-xp">💎 0 XP</span>
-  </div>
-  <div class="quiz-progress">
-    <div class="quiz-progress-info"><span id="question-number">Question 1</span></div>
-    <div class="progress-track"><div id="question-bar" class="progress-fill"></div></div>
-  </div>
-  <div class="quiz-card">
-    <p class="section-label">GEMINI ACADEMY QUIZ</p>
-    <h3 id="question-text">Question</h3>
-    <div id="options-container"></div>
-    <div id="feedback-box" class="feedback-box hidden"><h3 id="feedback-title"></h3><p id="feedback-text"></p></div>
-    <button id="next-btn" class="primary-button" onclick="nextQuestion()" disabled>Check Answer</button>
-  </div>
-</section>
+                <h1>
+                    Gemini ရာထူးဝင်ခွင့်သင်တန်း
+                    <br>
+                    <span>လေ့ကျင့်ရန် Objectives များ</span>
+                </h1>
 
-<section id="result-screen" class="hidden">
-  <div class="result-card">
-    <p class="section-label">CHAPTER COMPLETED</p><h1>သင်ခန်းစာရလဒ်</h1><h2 id="result-chapter">Chapter 1</h2>
-    <div class="final-score"><span id="final-score">0 / 20</span><small>Your Score</small></div>
-    <div class="result-stats">
-      <div><strong id="correct-count">0</strong><span>Correct</span></div>
-      <div><strong id="wrong-count">0</strong><span>Incorrect</span></div>
-      <div><strong id="earned-xp">0</strong><span>XP Earned</span></div>
-    </div>
-    <div id="review-area"></div>
-    <button class="primary-button" onclick="backToChapters()">Back to Chapters</button>
-  </div>
-</section>
+                <p class="hero-description">
+                    ရာထူးဝင်ခွင့်စာမေးပွဲအတွက် စနစ်တကျ
+                    လေ့လာလေ့ကျင့်နိုင်သော Online Learning Platform
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#learning" class="hero-primary-button">
+                        Get Started →
+                    </a>
+
+                    <a href="#features" class="hero-secondary-button">
+                        Explore Learning
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-logo">
+                <img src="gemini-logo.png" alt="Gemini Academy">
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-section" id="features">
+
+            <div class="dashboard-grid">
+
+                <a href="#learning" class="dashboard-card">
+                    <div class="dashboard-icon blue-icon">📚</div>
+                    <h3>Learning Chapters</h3>
+                    <p>သင်ခန်းစာများကို စနစ်တကျ လေ့လာပါ။</p>
+                    <span class="card-link">Explore Chapters →</span>
+                </a>
+
+                <a href="#progress-section" class="dashboard-card">
+                    <div class="dashboard-icon cyan-icon">📊</div>
+                    <h3>Learning Progress</h3>
+                    <p>မိမိ၏ လေ့လာမှုတိုးတက်မှုကို စစ်ဆေးပါ။</p>
+                    <span class="card-link">View Progress →</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="progress-card" id="progress-section">
+
+            <div class="progress-heading">
+                <div>
+                    <p class="section-label">YOUR PERFORMANCE</p>
+                    <h3>Your Learning Progress</h3>
+                </div>
+
+                <span id="overall-count">0 / 0 Chapters</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="overall-bar" class="progress-fill"></div>
+            </div>
+
+            <p class="progress-description">
+                Keep learning and complete your chapters to improve your performance.
+            </p>
+
+        </section>
+
+        <!-- LEARNING -->
+        <section class="learning-section" id="learning">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">YOUR LEARNING PATH</p>
+                    <h2>သင်ခန်းစာများ</h2>
+                    <p class="section-description">
+                        Select a chapter and start learning.
+                    </p>
+                </div>
+
+                <span class="learning-badge">
+                    📖 ONLINE COURSES
+                </span>
+
+            </div>
+
+            <p id="access-notice" role="status"></p>
+
+            <div id="chapter-list" class="chapter-grid"></div>
+
+        </section>
+
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+
+        <div class="quiz-header">
+
+            <button class="back-button" onclick="backToChapters()">
+                ← Chapters
+            </button>
+
+            <h2 id="quiz-chapter-name">Chapter</h2>
+
+            <span id="question-xp">💎 0 XP</span>
+
+        </div>
+
+        <div class="quiz-progress">
+
+            <div class="quiz-progress-info">
+                <span id="question-number">Question 1</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="question-bar" class="progress-fill"></div>
+            </div>
+
+        </div>
+
+        <div class="quiz-card">
+
+            <p class="section-label">GEMINI ACADEMY QUIZ</p>
+
+            <h3 id="question-text">Question</h3>
+
+            <div id="options-container"></div>
+
+            <div id="feedback-box" class="feedback-box hidden">
+                <h3 id="feedback-title"></h3>
+                <p id="feedback-text"></p>
+            </div>
+
+            <button
+                id="next-btn"
+                class="primary-button"
+                onclick="nextQuestion()"
+                disabled>
+                Check Answer
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="hidden">
+
+        <div class="result-card">
+
+            <p class="section-label">CHAPTER COMPLETED</p>
+
+            <h1>သင်ခန်းစာရလဒ်</h1>
+
+            <h2 id="result-chapter">Chapter 1</h2>
+
+            <div class="final-score">
+                <span id="final-score">0 / 20</span>
+                <small>Your Score</small>
+            </div>
+
+            <div class="result-stats">
+
+                <div>
+                    <strong id="correct-count">0</strong>
+                    <span>Correct</span>
+                </div>
+
+                <div>
+                    <strong id="wrong-count">0</strong>
+                    <span>Incorrect</span>
+                </div>
+
+                <div>
+                    <strong id="earned-xp">0</strong>
+                    <span>XP Earned</span>
+                </div>
+
+            </div>
+
+            <div id="review-area"></div>
+
+            <button class="primary-button" onclick="backToChapters()">
+                Back to Chapters
+            </button>
+
+        </div>
+
+    </section>
+
 </main>
 
+<!-- FOOTER -->
 <footer class="site-footer" id="contact">
-  <div class="footer-content">
-    <div class="footer-brand"><div class="footer-logo"><img src="gemini-logo.png" alt="Gemini Logo"><h3>Gemini Academy</h3></div><p>Gemini ရာထူးဝင်ခွင့်သင်တန်း</p><p>Your Learning Journey Starts Here.</p></div>
-    <div class="footer-contact"><h3>Contact Teacher</h3><p>သင်တန်းတက်ရောက်လိုပါက စုံစမ်းမေးမြန်းရန်</p><div class="contact-links"><a href="https://t.me/geminiucsb" target="_blank" rel="noopener noreferrer">Telegram: @geminiucsb</a><a href="tel:09767166037">Phone: 09767166037</a></div></div>
-  </div>
-  <p class="copyright">© 2026 Gemini Academy. All Rights Reserved.</p>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+                <img src="gemini-logo.png" alt="Gemini Logo">
+                <h3>Gemini Academy</h3>
+            </div>
+
+            <p>Gemini ရာထူးဝင်ခွင့်သင်တန်း</p>
+            <p>Your Learning Journey Starts Here.</p>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>Contact Teacher</h3>
+
+            <p>သင်တန်းတက်ရောက်လိုပါက စုံစမ်းမေးမြန်းရန်</p>
+
+            <div class="contact-links">
+
+                <a href="https://t.me/geminiucsb"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Telegram: @geminiucsb
+                </a>
+
+                <a href="tel:09767166037">
+                    Phone: 09767166037
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 Gemini Academy. All Rights Reserved.
+    </p>
+
 </footer>
 
-<!-- Main script loads questions.js and only the chapter scripts allowed for this account. -->
+<!-- MAIN SCRIPT -->
 <script src="script.js"></script>
+
 </body>
 </html>
