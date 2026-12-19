@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard | Gemini</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4fa;
+    color: #26364d;
+    min-height: 100vh;
+}
+
+.header {
+    background: #173b78;
+    color: white;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 23px;
+}
+
+.header p {
+    margin-top: 7px;
+    font-size: 14px;
+    opacity: .85;
+}
+
+.logout {
+    padding: 11px 20px;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #173b78;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #68768a;
+    line-height: 1.7;
+}
+
+.profile {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.profile h2 {
+    margin-bottom: 20px;
+    color: #173b78;
+}
+
+.profile-row {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    overflow-wrap: anywhere;
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-row span:first-child {
+    color: #68768a;
+    font-weight: bold;
+}
+
+.status {
+    color: #168044;
+    font-weight: bold;
+}
+
+.section-title {
+    color: #173b78;
+    margin: 30px 0 18px;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.course {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.course .icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.course h3 {
+    color: #173b78;
+    margin-bottom: 10px;
+}
+
+.course p {
+    color: #68768a;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.course a {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: #174b9a;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.course a:hover {
+    background: #10366f;
+}
+
+.notice {
+    margin-top: 25px;
+    background: #e8f1ff;
+    color: #174b9a;
+    padding: 18px;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+#loading {
+    text-align: center;
+    padding: 80px 20px;
+    font-size: 18px;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #78869a;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">Loading Student Dashboard...</div>
+
+<div id="dashboard" style="display:none;">
+
+    <header class="header">
+        <div>
+            <h1>Gemini ရာထူးဝင်ခွင့်သင်တန်း</h1>
+            <p>Student Learning Portal</p>
+        </div>
+
+        <button class="logout" onclick="logoutStudent()">
+            Logout
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>Welcome, <span id="studentName">Student</span>!</h2>
+            <p>
+                Welcome to your Student Dashboard.
+                You can access your learning resources
+                and online examinations here.
+            </p>
+        </section>
+
+        <section class="profile">
+            <h2>My Profile</h2>
+
+            <div class="profile-row">
+                <span>Name</span>
+                <strong id="profileName">-</strong>
+            </div>
+
+            <div class="profile-row">
+                <span>Email</span>
+                <strong id="profileEmail">-</strong>
+            </div>
+
+            <div class="profile-row">
+                <span>Account Status</span>
+                <strong class="status">Approved</strong>
+            </div>
+        </section>
+
+        <h2 class="section-title">My Learning</h2>
+
+        <section class="courses">
+
+            <div class="course">
+                <div class="icon">📚</div>
+                <h3>GK Quiz Master</h3>
+                <p>
+                    Practice General Knowledge
+                    through online quizzes.
+                </p>
+                <a href="index.html">Open Quiz</a>
+            </div>
+
+            <div class="course">
+                <div class="icon">📝</div>
+                <h3>Learning Materials</h3>
+                <p>
+                    Access course notes and
+                    learning materials.
+                </p>
+                <a href="index.html">View Materials</a>
+            </div>
+
+            <div class="course">
+                <div class="icon">📊</div>
+                <h3>Exam Results</h3>
+                <p>
+                    Review your examination
+                    performance and progress.
+                </p>
+                <a href="index.html">View Results</a>
+            </div>
+
+        </section>
+
+        <div class="notice">
+            <strong>Account Information</strong><br>
+            Your account has been approved by the administrator.
+            You can now access the student learning portal.
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Gemini ရာထူးဝင်ခွင့်သင်တန်း © 2026
+    </footer>
+
+</div>
+
+<script>
+
+// ========================================
+// SUPABASE CONFIGURATION
+// ========================================
+
+const SUPABASE_URL =
+    "https://rzkrgljyeeevsbnzazkf.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_pk4fS3JWVA7Wuzldc564_Q_SKZeM_dT";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// ========================================
+// LOAD STUDENT DASHBOARD
+// ========================================
+
+async function loadDashboard() {
+
+    const loading = document.getElementById("loading");
+
+    try {
+
+        // Check authenticated user
+
+        const { data: authData, error: authError } =
+            await supabaseClient.auth.getUser();
+
+        if (authError || !authData.user) {
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        // Get student profile
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("id, email, name, is_admin, status")
+                .eq("id", authData.user.id)
+                .single();
+
+        if (profileError || !profile) {
+
+            await supabaseClient.auth.signOut();
+
+            alert("Student profile not found.");
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        // Block administrators
+
+        if (profile.is_admin === true) {
+
+            window.location.replace("admin.html");
+            return;
+
+        }
+
+        // Check approval status
+
+        if (profile.status !== "approved") {
+
+            await supabaseClient.auth.signOut();
+
+            alert("Your account is not approved.");
+
+            window.location.replace("login.html");
+            return;
+
+        }
+
+        // Display profile
+
+        const name = profile.name || "Student";
+
+        document.getElementById("studentName").textContent = name;
+
+        document.getElementById("profileName").textContent = name;
+
+        document.getElementById("profileEmail").textContent =
+            profile.email || authData.user.email || "-";
+
+        // Show dashboard
+
+        loading.style.display = "none";
+
+        document.getElementById("dashboard").style.display = "block";
+
+    } catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        loading.textContent =
+            "Unable to load dashboard. Please try again.";
+
+    }
+
+}
+
+// ========================================
+// LOGOUT
+// ========================================
+
+async function logoutStudent() {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+
+        alert("Logout failed: " + error.message);
+        return;
+
+    }
+
+    window.location.replace("login.html");
+
+}
+
+// ========================================
+// START
+// ========================================
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
