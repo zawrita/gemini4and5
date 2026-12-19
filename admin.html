@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Gemini Academy</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #26344a;
+}
+
+header {
+    background: #173b78;
+    color: white;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand p {
+    font-size: 12px;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.home-btn {
+    background: white;
+    color: #173b78;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    color: #173b78;
+}
+
+.welcome p {
+    margin-top: 8px;
+    color: #718096;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-top: 10px;
+    color: #173b78;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.panel h2 {
+    color: #173b78;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 12px;
+    border: 1px solid #d8dfeb;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.toolbar select {
+    min-width: 150px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+th, td {
+    padding: 13px 11px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    background: #f5f7fb;
+    color: #52627a;
+}
+
+td {
+    vertical-align: middle;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.action-btn {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+    margin: 2px;
+}
+
+.approve-btn {
+    background: #198754;
+}
+
+.reject-btn {
+    background: #dc3545;
+}
+
+.refresh-btn {
+    background: #174b9a;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.level-box {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.level-box label {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.level-box input {
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+.message.success {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+#loading {
+    text-align: center;
+    padding: 30px;
+    color: #718096;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8994a6;
+    font-size: 13px;
+}
+
+@media(max-width:800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .brand h2 {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        <img src="Gemini-logo.png" alt="Gemini Logo">
+
+        <div>
+            <h2>Gemini Learning Academy</h2>
+            <p>Administrator Control Panel</p>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <button class="home-btn"
+                onclick="window.location.href='index.html'">
+            Home
+        </button>
+
+        <button class="logout-btn" id="logoutBtn">
+            Logout
+        </button>
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Admin Dashboard</h1>
+        <p id="adminName">Welcome, Administrator</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Students</p>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Students</p>
+            <h2 id="pendingStudents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Approved Students</p>
+            <h2 id="approvedStudents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Rejected Students</p>
+            <h2 id="rejectedStudents">0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Student Management</h2>
+
+        <div id="message" class="message" role="status"></div>
+
+        <div class="toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by name or email..."
+            >
+
+            <select id="statusFilter">
+                <option value="all">All Students</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <button class="refresh-btn" id="refreshBtn">
+                Refresh
+            </button>
+
+        </div>
+
+        <div id="loading">Loading students...</div>
+
+        <div class="table-wrap">
+
+            <table id="studentTable" hidden>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Telegram</th>
+                        <th>Status</th>
+                        <th>Levels</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentList"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="emptyMessage" hidden>
+            No student records found.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    Gemini ရာထူးဝင်ခွင့်သင်တန်း
+    <br>
+    Administrator Dashboard
+</footer>
+
+<script>
+
+// ========================================
+// SUPABASE CONFIGURATION
+// ========================================
+
+const SUPABASE_URL =
+    "https://rzkrgljyeeevsbnzazkf.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_pk4fS3JWVA7Wuzldc564_Q_SKZeM_dT";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// ========================================
+// GLOBAL VARIABLES
+// ========================================
+
+let students = [];
+
+const studentList = document.getElementById("studentList");
+const loading = document.getElementById("loading");
+const studentTable = document.getElementById("studentTable");
+const emptyMessage = document.getElementById("emptyMessage");
+const messageBox = document.getElementById("message");
+
+// ========================================
+// MESSAGE
+// ========================================
+
+function showMessage(text, type) {
+
+    messageBox.textContent = text;
+    messageBox.className = "message " + type;
+
+}
+
+// ========================================
+// ADMIN AUTHENTICATION
+// ========================================
+
+async function checkAdmin() {
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.replace("login.html");
+            return false;
+        }
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("id, name, email, is_admin, status")
+                .eq("id", data.user.id)
+                .single();
+
+        if (
+            profileError ||
+            !profile ||
+            profile.is_admin !== true ||
+            profile.status !== "approved"
+        ) {
+
+            await supabaseClient.auth.signOut();
+
+            alert("Access denied. Admin permission required.");
+
+            window.location.replace("login.html");
+
+            return false;
+
+        }
+
+        document.getElementById("adminName").textContent =
+            "Welcome, " + (profile.name || profile.email);
+
+        return true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        window.location.replace("login.html");
+
+        return false;
+
+    }
+
+}
+
+// ========================================
+// LOAD STUDENTS
+// ========================================
+
+async function loadStudents() {
+
+    loading.hidden = false;
+    loading.textContent = "Loading students...";
+
+    studentTable.hidden = true;
+    emptyMessage.hidden = true;
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select(`
+            id,
+            email,
+            name,
+            phone,
+            telegram,
+            is_admin,
+            status,
+            level_3_approved,
+            level_4_approved,
+            level_5_approved,
+            created_at
+        `)
+        .order("created_at", { ascending: false });
+
+    loading.hidden = true;
+
+    if (error) {
+
+        console.error(error);
+
+        showMessage(
+            "Unable to load students: " + error.message,
+            "error"
+        );
+
+        return;
+
+    }
+
+    // Exclude administrator accounts from student management
+
+    students = (data || []).filter(student =>
+        student.is_admin !== true
+    );
+
+    updateStatistics();
+
+    renderStudents();
+
+}
+
+// ========================================
+// UPDATE STATISTICS
+// ========================================
+
+function updateStatistics() {
+
+    document.getElementById("totalStudents").textContent =
+        students.length;
+
+    document.getElementById("pendingStudents").textContent =
+        students.filter(s => s.status === "pending").length;
+
+    document.getElementById("approvedStudents").textContent =
+        students.filter(s => s.status === "approved").length;
+
+    document.getElementById("rejectedStudents").textContent =
+        students.filter(s => s.status === "rejected").length;
+
+}
+
+// ========================================
+// RENDER STUDENTS
+// ========================================
+
+function renderStudents() {
+
+    studentList.replaceChildren();
+
+    const search =
+        document.getElementById("searchInput")
+            .value.trim().toLowerCase();
+
+    const status =
+        document.getElementById("statusFilter").value;
+
+    const filtered = students.filter(student => {
+
+        const name = (student.name || "").toLowerCase();
+        const email = (student.email || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) || email.includes(search);
+
+        const matchesStatus =
+            status === "all" || student.status === status;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    if (filtered.length === 0) {
+
+        emptyMessage.hidden = false;
+        studentTable.hidden = true;
+
+        emptyMessage.textContent = "No student records found.";
+
+        return;
+
+    }
+
+    emptyMessage.hidden = true;
+    studentTable.hidden = false;
+
+    filtered.forEach(student => {
+
+        const row = document.createElement("tr");
+
+        // Name
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = student.name || "N/A";
+        row.appendChild(nameCell);
+
+        // Email
+
+        const emailCell = document.createElement("td");
+        emailCell.textContent = student.email || "N/A";
+        row.appendChild(emailCell);
+
+        // Phone
+
+        const phoneCell = document.createElement("td");
+        phoneCell.textContent = student.phone || "N/A";
+        row.appendChild(phoneCell);
+
+        // Telegram
+
+        const telegramCell = document.createElement("td");
+        telegramCell.textContent = student.telegram || "N/A";
+        row.appendChild(telegramCell);
+
+        // Status
+
+        const statusCell = document.createElement("td");
+
+        const statusBadge = document.createElement("span");
+
+        statusBadge.className =
+            "status " + (student.status || "");
+
+        statusBadge.textContent =
+            student.status || "unknown";
+
+        statusCell.appendChild(statusBadge);
+        row.appendChild(statusCell);
+
+        // Levels
+
+        const levelCell = document.createElement("td");
+        const levelBox = document.createElement("div");
+
+        levelBox.className = "level-box";
+
+        [
+            ["level_3_approved", "L3"],
+            ["level_4_approved", "L4"],
+            ["level_5_approved", "L5"]
+        ].forEach(([field, label]) => {
+
+            const levelLabel = document.createElement("label");
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+            checkbox.checked = student[field] === true;
+
+            checkbox.disabled = student.status !== "approved";
+
+            checkbox.addEventListener("change", async () => {
+
+                checkbox.disabled = true;
+
+                const success = await updateStudent(
+                    student.id,
+                    { [field]: checkbox.checked },
+                    "Level updated successfully."
+                );
+
+                if (!success) {
+                    checkbox.checked = !checkbox.checked;
+                }
+
+                checkbox.disabled =
+                    student.status !== "approved";
+
+            });
+
+            levelLabel.appendChild(checkbox);
+            levelLabel.appendChild(
+                document.createTextNode(" " + label)
+            );
+
+            levelBox.appendChild(levelLabel);
+
+        });
+
+        levelCell.appendChild(levelBox);
+        row.appendChild(levelCell);
+
+        // Actions
+
+        const actionCell = document.createElement("td");
+
+        if (student.status !== "approved") {
+
+            const approveButton = document.createElement("button");
+
+            approveButton.className = "action-btn approve-btn";
+            approveButton.textContent = "Approve";
+
+            approveButton.addEventListener("click", async () => {
+
+                if (!confirm("Approve this student?")) return;
+
+                approveButton.disabled = true;
+
+                await updateStudent(
+                    student.id,
+                    { status: "approved" },
+                    "Student approved successfully."
+                );
+
+                approveButton.disabled = false;
+
+            });
+
+            actionCell.appendChild(approveButton);
+
+        }
+
+        if (student.status !== "rejected") {
+
+            const rejectButton = document.createElement("button");
+
+            rejectButton.className = "action-btn reject-btn";
+            rejectButton.textContent = "Reject";
+
+            rejectButton.addEventListener("click", async () => {
+
+                if (!confirm("Reject this student?")) return;
+
+                rejectButton.disabled = true;
+
+                await updateStudent(
+                    student.id,
+                    {
+                        status: "rejected",
+                        level_3_approved: false,
+                        level_4_approved: false,
+                        level_5_approved: false
+                    },
+                    "Student rejected successfully."
+                );
+
+                rejectButton.disabled = false;
+
+            });
+
+            actionCell.appendChild(rejectButton);
+
+        }
+
+        row.appendChild(actionCell);
+
+        studentList.appendChild(row);
+
+    });
+
+}
+
+// ========================================
+// UPDATE STUDENT
+// ========================================
+
+async function updateStudent(id, changes, successText) {
+
+    const { error } = await supabaseClient
+        .from("profiles")
+        .update(changes)
+        .eq("id", id);
+
+    if (error) {
+
+        console.error(error);
+
+        showMessage(
+            "Update failed: " + error.message,
+            "error"
+        );
+
+        return false;
+
+    }
+
+    showMessage(successText, "success");
+
+    await loadStudents();
+
+    return true;
+
+}
+
+// ========================================
+// SEARCH & FILTER
+// ========================================
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderStudents);
+
+document.getElementById("statusFilter")
+    .addEventListener("change", renderStudents);
+
+document.getElementById("refreshBtn")
+    .addEventListener("click", loadStudents);
+
+// ========================================
+// LOGOUT
+// ========================================
+
+document.getElementById("logoutBtn")
+    .addEventListener("click", async () => {
+
+        if (!confirm("Are you sure you want to logout?")) {
+            return;
+        }
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+
+            showMessage(
+                "Logout failed: " + error.message,
+                "error"
+            );
+
+            return;
+
+        }
+
+        window.location.replace("login.html");
+
+    });
+
+// ========================================
+// INITIALIZE DASHBOARD
+// ========================================
+
+async function initializeDashboard() {
+
+    const authorized = await checkAdmin();
+
+    if (!authorized) return;
+
+    await loadStudents();
+
+}
+
+initializeDashboard();
+
+</script>
+
+</body>
+</html>
