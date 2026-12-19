@@ -1446,3 +1446,33 @@ img {
     font-weight: 700 !important;
 }
 
+
+/* ANSWER BUTTON COLORS */
+
+#options-container .option-button.correct,
+.option-button.correct {
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+    border: 2px solid #15803d !important;
+}
+
+#options-container .option-button.wrong,
+.option-button.wrong {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border: 2px solid #b91c1c !important;
+}
+
+/* Keep colors after clicking */
+#options-container .option-button.correct:disabled {
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+#options-container .option-button.wrong:disabled {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
