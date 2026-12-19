@@ -2,15 +2,26 @@
 /* =========================================
    GEMINI ACADEMY - MAIN SCRIPT
    GUEST + STUDENT + ADMIN ACCESS
+
    Guest/Pending: Chapters 1-3
    Approved/Admin: Chapters 1-40
+
+   Correct Answer: GREEN
+   Wrong Answer: RED
 ========================================= */
 
-const SUPABASE_URL = "https://rzkrgljyeeevsbnzazkf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pk4fS3JWVA7Wuzldc564_Q_SKZeM_dT";
+const SUPABASE_URL =
+    "https://rzkrgljyeeevsbnzazkf.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_pk4fS3JWVA7Wuzldc564_Q_SKZeM_dT";
 
 const TOTAL_CHAPTERS = 40;
 const QUESTIONS_PER_CHAPTER = 20;
+
+// =========================================
+// SUPABASE INITIALIZATION
+// =========================================
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -22,61 +33,110 @@ const supabaseClient = window.supabase.createClient(
 // =========================================
 
 let currentUser = null;
+
 let userStatus = "guest";
+
 let isAdmin = false;
+
 let allowedChapterLimit = 3;
 
 // =========================================
 // HTML ELEMENTS
 // =========================================
 
-const chapterScreen = document.getElementById("chapter-screen");
-const quizScreen = document.getElementById("quiz-screen");
-const resultScreen = document.getElementById("result-screen");
+const chapterScreen =
+    document.getElementById("chapter-screen");
 
-const chapterList = document.getElementById("chapter-list");
-const totalXPElement = document.getElementById("total-xp");
+const quizScreen =
+    document.getElementById("quiz-screen");
 
-const overallCount = document.getElementById("overall-count");
-const overallBar = document.getElementById("overall-bar");
+const resultScreen =
+    document.getElementById("result-screen");
 
-const quizChapterName = document.getElementById("quiz-chapter-name");
-const questionNumber = document.getElementById("question-number");
-const questionXP = document.getElementById("question-xp");
-const questionBar = document.getElementById("question-bar");
-const questionText = document.getElementById("question-text");
+const chapterList =
+    document.getElementById("chapter-list");
 
-const optionsContainer = document.getElementById("options-container");
-const feedbackBox = document.getElementById("feedback-box");
-const feedbackTitle = document.getElementById("feedback-title");
-const feedbackText = document.getElementById("feedback-text");
+const totalXPElement =
+    document.getElementById("total-xp");
 
-const nextButton = document.getElementById("next-btn");
+const overallCount =
+    document.getElementById("overall-count");
 
-const resultChapter = document.getElementById("result-chapter");
-const finalScore = document.getElementById("final-score");
-const correctCount = document.getElementById("correct-count");
-const wrongCount = document.getElementById("wrong-count");
-const earnedXP = document.getElementById("earned-xp");
+const overallBar =
+    document.getElementById("overall-bar");
 
-const reviewArea = document.getElementById("review-area");
-const accessNotice = document.getElementById("access-notice");
-const authButtons = document.getElementById("auth-buttons");
+const quizChapterName =
+    document.getElementById("quiz-chapter-name");
+
+const questionNumber =
+    document.getElementById("question-number");
+
+const questionXP =
+    document.getElementById("question-xp");
+
+const questionBar =
+    document.getElementById("question-bar");
+
+const questionText =
+    document.getElementById("question-text");
+
+const optionsContainer =
+    document.getElementById("options-container");
+
+const feedbackBox =
+    document.getElementById("feedback-box");
+
+const feedbackTitle =
+    document.getElementById("feedback-title");
+
+const feedbackText =
+    document.getElementById("feedback-text");
+
+const nextButton =
+    document.getElementById("next-btn");
+
+const resultChapter =
+    document.getElementById("result-chapter");
+
+const finalScore =
+    document.getElementById("final-score");
+
+const correctCount =
+    document.getElementById("correct-count");
+
+const wrongCount =
+    document.getElementById("wrong-count");
+
+const earnedXP =
+    document.getElementById("earned-xp");
+
+const reviewArea =
+    document.getElementById("review-area");
+
+const accessNotice =
+    document.getElementById("access-notice");
+
+const authButtons =
+    document.getElementById("auth-buttons");
 
 // =========================================
 // QUIZ VARIABLES
 // =========================================
 
 let currentChapter = 1;
+
 let currentQuestionIndex = 0;
 
 let score = 0;
+
 let answered = false;
 
 let incorrectAnswers = [];
+
 let xpEarnedThisAttempt = 0;
 
 let completedChapters = [];
+
 let totalXP = 0;
 
 // =========================================
@@ -92,14 +152,18 @@ function loadProgress() {
         );
 
         completedChapters = Array.isArray(savedChapters)
-            ? savedChapters.map(Number).filter(n =>
-                Number.isInteger(n) &&
-                n >= 1 &&
-                n <= TOTAL_CHAPTERS
-            )
+            ? savedChapters
+                .map(Number)
+                .filter(number =>
+                    Number.isInteger(number) &&
+                    number >= 1 &&
+                    number <= TOTAL_CHAPTERS
+                )
             : [];
 
-        completedChapters = [...new Set(completedChapters)];
+        completedChapters = [
+            ...new Set(completedChapters)
+        ];
 
         totalXP = Math.max(
             0,
@@ -108,9 +172,13 @@ function loadProgress() {
 
     } catch (error) {
 
-        console.error("Progress loading error:", error);
+        console.error(
+            "Progress loading error:",
+            error
+        );
 
         completedChapters = [];
+
         totalXP = 0;
 
     }
@@ -138,7 +206,9 @@ function saveProgress() {
 function getChapters() {
 
     if (Array.isArray(window.GK_CHAPTERS)) {
+
         return window.GK_CHAPTERS;
+
     }
 
     return Array.from(
@@ -184,7 +254,12 @@ async function determineAccess() {
         await supabaseClient.auth.getUser();
 
     if (error) {
-        console.warn("Session error:", error.message);
+
+        console.warn(
+            "Session error:",
+            error.message
+        );
+
     }
 
     currentUser = data?.user || null;
@@ -192,7 +267,9 @@ async function determineAccess() {
     if (!currentUser) {
 
         userStatus = "guest";
+
         isAdmin = false;
+
         allowedChapterLimit = 3;
 
         return;
@@ -216,8 +293,11 @@ async function determineAccess() {
         await supabaseClient.auth.signOut();
 
         currentUser = null;
+
         userStatus = "guest";
+
         isAdmin = false;
+
         allowedChapterLimit = 3;
 
         return;
@@ -245,8 +325,11 @@ async function determineAccess() {
         await supabaseClient.auth.signOut();
 
         currentUser = null;
+
         userStatus = "guest";
+
         isAdmin = false;
+
         allowedChapterLimit = 3;
 
         alert(
@@ -288,7 +371,7 @@ function setAccountUI() {
             : "Pending Student";
 
     authButtons.innerHTML = `
-        <span style="font-weight:bold">
+        <span class="account-label">
             ${accountLabel}
         </span>
 
@@ -309,21 +392,31 @@ function setAccountUI() {
     const logoutButton =
         document.getElementById("logout-btn");
 
-    logoutButton.addEventListener("click", async () => {
+    if (logoutButton) {
 
-        const { error } =
-            await supabaseClient.auth.signOut();
+        logoutButton.addEventListener(
+            "click",
+            async () => {
 
-        if (error) {
+                const { error } =
+                    await supabaseClient.auth.signOut();
 
-            alert("Logout failed: " + error.message);
-            return;
+                if (error) {
 
-        }
+                    alert(
+                        "Logout failed: " + error.message
+                    );
 
-        window.location.reload();
+                    return;
 
-    });
+                }
+
+                window.location.reload();
+
+            }
+        );
+
+    }
 
 }
 
@@ -335,7 +428,8 @@ function loadScript(src) {
 
     return new Promise(resolve => {
 
-        const script = document.createElement("script");
+        const script =
+            document.createElement("script");
 
         script.src = src;
 
@@ -343,7 +437,10 @@ function loadScript(src) {
 
         script.onerror = () => {
 
-            console.error("Failed to load:", src);
+            console.error(
+                "Failed to load:",
+                src
+            );
 
             resolve(false);
 
@@ -366,14 +463,18 @@ async function loadQuestionFiles() {
 
     if (!databaseLoaded) {
 
-        console.error("Data/questions.js failed to load.");
+        console.error(
+            "Data/questions.js failed to load."
+        );
 
         return false;
 
     }
 
     if (!window.QUESTION_BANK) {
+
         window.QUESTION_BANK = {};
+
     }
 
     const jobs = [];
@@ -443,14 +544,19 @@ function renderChapters() {
             document.createElement("button");
 
         button.type = "button";
+
         button.className = "chapter-card";
 
         if (!unlocked) {
+
             button.classList.add("locked");
+
         }
 
         if (completed) {
+
             button.classList.add("completed");
+
         }
 
         let status = unlocked
@@ -460,9 +566,11 @@ function renderChapters() {
             : "🔒 Locked";
 
         if (isAdmin && unlocked) {
+
             status = completed
                 ? "✓ Completed | Admin"
                 : "🔓 Admin Access";
+
         }
 
         button.innerHTML = `
@@ -481,9 +589,10 @@ function renderChapters() {
 
         if (unlocked) {
 
-            button.addEventListener("click", () => {
-                startChapter(number);
-            });
+            button.addEventListener(
+                "click",
+                () => startChapter(number)
+            );
 
         } else {
 
@@ -500,25 +609,29 @@ function renderChapters() {
 
     }
 
-    if (userStatus === "guest") {
+    if (accessNotice) {
 
-        accessNotice.textContent =
-            "Guest Access: Chapters 1–3 are available. Login and get administrator approval to unlock all 40 chapters.";
+        if (userStatus === "guest") {
 
-    } else if (userStatus === "pending") {
+            accessNotice.textContent =
+                "Guest Access: Chapters 1–3 are available. Login and get administrator approval to unlock all 40 chapters.";
 
-        accessNotice.textContent =
-            "Your account is pending approval. You can study Chapters 1–3 while waiting.";
+        } else if (userStatus === "pending") {
 
-    } else if (isAdmin) {
+            accessNotice.textContent =
+                "Your account is pending approval. You can study Chapters 1–3 while waiting.";
 
-        accessNotice.textContent =
-            "Admin account: All 40 chapters are available.";
+        } else if (isAdmin) {
 
-    } else {
+            accessNotice.textContent =
+                "Admin account: All 40 chapters are available.";
 
-        accessNotice.textContent =
-            "Approved account: All 40 chapters are available.";
+        } else {
+
+            accessNotice.textContent =
+                "Approved account: All 40 chapters are available.";
+
+        }
 
     }
 
@@ -561,7 +674,10 @@ function updateProgress() {
     if (overallBar) {
 
         overallBar.style.width =
-            `${Math.min(100, completed / TOTAL_CHAPTERS * 100)}%`;
+            `${Math.min(
+                100,
+                completed / TOTAL_CHAPTERS * 100
+            )}%`;
 
     }
 
@@ -570,7 +686,9 @@ function updateProgress() {
 function updateXP() {
 
     if (totalXPElement) {
+
         totalXPElement.textContent = totalXP;
+
     }
 
 }
@@ -646,8 +764,14 @@ function startChapter(number) {
             Number(item.id) === number
         );
 
-    quizChapterName.textContent =
-        chapter ? chapter.title : `Chapter ${number}`;
+    if (quizChapterName) {
+
+        quizChapterName.textContent =
+            chapter
+                ? chapter.title
+                : `Chapter ${number}`;
+
+    }
 
     showQuestion();
 
@@ -665,7 +789,9 @@ function showQuestion() {
 
     if (!question) {
 
-        alert("Question data is missing. Please check the chapter file.");
+        alert(
+            "Question data is missing. Please check the chapter file."
+        );
 
         backToChapters();
 
@@ -675,20 +801,40 @@ function showQuestion() {
 
     answered = false;
 
-    questionNumber.textContent =
-        `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+    if (questionNumber) {
 
-    questionXP.textContent =
-        `💎 ${score} XP`;
+        questionNumber.textContent =
+            `Question ${currentQuestionIndex + 1} of ${questions.length}`;
 
-    questionBar.style.width =
-        `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+    }
+
+    if (questionXP) {
+
+        questionXP.textContent =
+            `💎 ${score} XP`;
+
+    }
+
+    if (questionBar) {
+
+        questionBar.style.width =
+            `${(
+                (currentQuestionIndex + 1) /
+                questions.length
+            ) * 100}%`;
+
+    }
 
     questionText.textContent = question.question;
 
     optionsContainer.innerHTML = "";
 
-    feedbackBox.classList.add("hidden");
+    feedbackBox.className =
+        "feedback-box hidden";
+
+    feedbackTitle.textContent = "";
+
+    feedbackText.textContent = "";
 
     nextButton.disabled = true;
 
@@ -706,9 +852,10 @@ function showQuestion() {
         button.textContent =
             `${String.fromCharCode(65 + index)}. ${option}`;
 
-        button.addEventListener("click", () => {
-            checkAnswer(index);
-        });
+        button.addEventListener(
+            "click",
+            () => checkAnswer(index)
+        );
 
         optionsContainer.appendChild(button);
 
@@ -718,6 +865,8 @@ function showQuestion() {
 
 // =========================================
 // CHECK ANSWER
+// CORRECT = GREEN
+// WRONG = RED
 // =========================================
 
 function checkAnswer(answerIndex) {
@@ -737,7 +886,19 @@ function checkAnswer(answerIndex) {
         correctAnswer >= question.options.length
     ) {
 
-        alert("Invalid answer data in this question.");
+        alert(
+            "Invalid answer data. Check the answer index in your chapter file."
+        );
+
+        return;
+
+    }
+
+    if (
+        !Number.isInteger(answerIndex) ||
+        answerIndex < 0 ||
+        answerIndex >= question.options.length
+    ) {
 
         return;
 
@@ -745,24 +906,43 @@ function checkAnswer(answerIndex) {
 
     answered = true;
 
-    optionsContainer
-        .querySelectorAll(".option-button")
-        .forEach((button, index) => {
+    const optionButtons =
+        optionsContainer.querySelectorAll(
+            ".option-button"
+        );
 
-            button.disabled = true;
+    // Mark all options
+    optionButtons.forEach((button, index) => {
 
-            if (index === correctAnswer) {
-                button.classList.add("correct");
-            }
+        button.disabled = true;
 
-            if (
-                index === answerIndex &&
-                answerIndex !== correctAnswer
-            ) {
-                button.classList.add("wrong");
-            }
+        button.classList.remove(
+            "correct",
+            "wrong"
+        );
 
-        });
+        // Correct option always GREEN
+        if (index === correctAnswer) {
+
+            button.classList.add("correct");
+
+        }
+
+        // Selected wrong option RED
+        if (
+            index === answerIndex &&
+            answerIndex !== correctAnswer
+        ) {
+
+            button.classList.add("wrong");
+
+        }
+
+    });
+
+    // =====================================
+    // CORRECT ANSWER
+    // =====================================
 
     if (answerIndex === correctAnswer) {
 
@@ -771,12 +951,20 @@ function checkAnswer(answerIndex) {
         feedbackBox.className =
             "feedback-box correct-feedback";
 
-        feedbackTitle.textContent = "Correct!";
+        feedbackTitle.textContent =
+            "✓ Correct Answer!";
 
         feedbackText.textContent =
-            question.explanation || "Well done!";
+            question.explanation ||
+            "Excellent! Well done.";
 
-    } else {
+    }
+
+    // =====================================
+    // WRONG ANSWER
+    // =====================================
+
+    else {
 
         incorrectAnswers.push({
 
@@ -793,10 +981,13 @@ function checkAnswer(answerIndex) {
         feedbackBox.className =
             "feedback-box wrong-feedback";
 
-        feedbackTitle.textContent = "Incorrect!";
+        feedbackTitle.textContent =
+            "✗ Wrong Answer!";
 
         feedbackText.textContent =
-            `Correct answer: ${question.options[correctAnswer]}. ${question.explanation || ""}`;
+            `Correct answer: ${question.options[correctAnswer]}. ${
+                question.explanation || ""
+            }`;
 
     }
 
@@ -809,7 +1000,8 @@ function checkAnswer(answerIndex) {
             ? "See Results"
             : "Continue";
 
-    questionXP.textContent = `💎 ${score} XP`;
+    questionXP.textContent =
+        `💎 ${score} XP`;
 
 }
 
@@ -915,7 +1107,8 @@ function showReview() {
     const heading =
         document.createElement("h3");
 
-    heading.textContent = "Review Your Answers";
+    heading.textContent =
+        "Review Your Answers";
 
     reviewArea.appendChild(heading);
 
@@ -940,9 +1133,10 @@ function showReview() {
 
         card.className = "review-card";
 
-        const q = document.createElement("p");
+        const question =
+            document.createElement("p");
 
-        q.textContent =
+        question.textContent =
             `${index + 1}. ${item.question}`;
 
         const selected =
@@ -950,6 +1144,8 @@ function showReview() {
 
         selected.textContent =
             `Your answer: ${item.selected}`;
+
+        selected.className = "review-wrong";
 
         const correct =
             document.createElement("p");
@@ -959,7 +1155,11 @@ function showReview() {
 
         correct.className = "review-correct";
 
-        card.append(q, selected, correct);
+        card.append(
+            question,
+            selected,
+            correct
+        );
 
         if (item.explanation) {
 
@@ -997,7 +1197,9 @@ function resetProgress() {
 
     if (isAdmin) {
 
-        alert("Progress reset is disabled in Admin Mode.");
+        alert(
+            "Progress reset is disabled in Admin Mode."
+        );
 
         return;
 
@@ -1007,19 +1209,42 @@ function resetProgress() {
         !confirm(
             "Are you sure you want to reset all progress and XP?"
         )
-    ) return;
+    ) {
+
+        return;
+
+    }
 
     completedChapters = [];
 
     totalXP = 0;
 
-    localStorage.removeItem("gk_completed_chapters");
+    localStorage.removeItem(
+        "gk_completed_chapters"
+    );
 
-    localStorage.removeItem("gk_total_xp");
+    localStorage.removeItem(
+        "gk_total_xp"
+    );
 
     showChapterScreen();
 
-    alert("Your progress has been reset.");
+    alert(
+        "Your progress has been reset."
+    );
+
+}
+
+// =========================================
+// BUTTON EVENT LISTENERS
+// =========================================
+
+if (nextButton) {
+
+    nextButton.addEventListener(
+        "click",
+        nextQuestion
+    );
 
 }
 
@@ -1037,21 +1262,49 @@ async function initialize() {
 
         setAccountUI();
 
-        await loadQuestionFiles();
+        const loaded =
+            await loadQuestionFiles();
+
+        if (!loaded) {
+
+            alert(
+                "Question database could not be loaded. Please check your Data folder."
+            );
+
+            return;
+
+        }
 
         showChapterScreen();
 
-        console.log("Gemini Academy initialized.");
+        console.log(
+            "Gemini Academy initialized."
+        );
 
-        console.log("Account:", userStatus);
+        console.log(
+            "Account:",
+            userStatus
+        );
 
-        console.log("Admin:", isAdmin);
+        console.log(
+            "Admin:",
+            isAdmin
+        );
 
-        console.log("Allowed chapters:", allowedChapterLimit);
+        console.log(
+            "Allowed chapters:",
+            allowedChapterLimit
+        );
 
-        console.log("Total chapters:", getChapters().length);
+        console.log(
+            "Total chapters:",
+            getChapters().length
+        );
 
-        console.log("Question bank:", window.QUESTION_BANK);
+        console.log(
+            "Question bank:",
+            window.QUESTION_BANK
+        );
 
     } catch (error) {
 
