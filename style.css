@@ -1385,3 +1385,63 @@ img {
     background: #b91c1c !important;
 }
 
+/* =====================================
+   GEMINI ACADEMY
+   RESTORE QUIZ GREEN & RED COLORS
+===================================== */
+
+/* CORRECT ANSWER - GREEN */
+
+#options-container .option-button.correct {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border: 2px solid #16a34a !important;
+    font-weight: 700 !important;
+}
+
+/* WRONG ANSWER - RED */
+
+#options-container .option-button.wrong {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    border: 2px solid #dc2626 !important;
+    font-weight: 700 !important;
+}
+
+/* DISABLED OPTIONS */
+
+#options-container .option-button:disabled {
+    opacity: 1 !important;
+    cursor: default !important;
+}
+
+/* CORRECT FEEDBACK */
+
+.feedback-box.correct-feedback {
+    background: #dcfce7 !important;
+    border-left: 5px solid #16a34a !important;
+    color: #166534 !important;
+}
+
+/* WRONG FEEDBACK */
+
+.feedback-box.wrong-feedback {
+    background: #fee2e2 !important;
+    border-left: 5px solid #dc2626 !important;
+    color: #991b1b !important;
+}
+
+/* REVIEW CORRECT */
+
+.review-correct {
+    color: #168653 !important;
+    font-weight: 700 !important;
+}
+
+/* REVIEW WRONG */
+
+.review-wrong {
+    color: #dc2626 !important;
+    font-weight: 700 !important;
+}
+
