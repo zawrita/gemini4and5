@@ -1303,8 +1303,9 @@ img {
     }
 }
 
+
 /* =====================================
-   MOBILE NAVBAR FINAL FIX
+   FINAL MOBILE NAVBAR FIX
 ===================================== */
 
 @media screen and (max-width: 767px) {
@@ -1312,26 +1313,75 @@ img {
     .navbar {
         position: static !important;
         top: auto !important;
-        bottom: auto !important;
         display: flex !important;
         flex-direction: column !important;
         height: auto !important;
         min-height: 0 !important;
         padding: 10px 12px !important;
         gap: 8px !important;
-        overflow: visible !important;
+    }
+
+    html {
+        scroll-padding-top: 15px !important;
     }
 
     body {
         padding-top: 0 !important;
     }
 
-    /* Hide admin controls from top navbar */
+    /* Admin controls */
     .navbar .admin-controls,
     .navbar .admin-panel,
     .navbar #adminControls,
     .navbar #adminPanel {
         display: none !important;
     }
+}
+
+/* =====================================
+   RESTORE GREEN AND RED COLORS
+===================================== */
+
+:root {
+    --green: #168653;
+    --red: #dc2626;
+}
+
+/* GREEN BUTTONS */
+
+.approve-btn,
+.approve-button,
+.btn-success,
+.success-btn,
+.accept-btn {
+    background: #168653 !important;
+    color: #ffffff !important;
+    border-color: #168653 !important;
+}
+
+/* RED BUTTONS */
+
+.reject-btn,
+.delete-btn,
+.delete-button,
+.btn-danger,
+.danger-btn {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}
+
+/* HOVER */
+
+.approve-btn:hover,
+.approve-button:hover,
+.btn-success:hover {
+    background: #116b42 !important;
+}
+
+.reject-btn:hover,
+.delete-btn:hover,
+.btn-danger:hover {
+    background: #b91c1c !important;
 }
 
