@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration | Gemini</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 470px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.09);
+}
+
+.logo {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #173b78;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 14px 0 7px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d6dce5;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2863c5;
+    box-shadow: 0 0 0 2px rgba(40,99,197,0.1);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #174b9a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 23px;
+}
+
+button:hover {
+    background: #103a78;
+}
+
+button:disabled {
+    background: #899bb8;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    padding: 13px;
+    margin-top: 17px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.success {
+    display: block;
+    background: #e5f7eb;
+    color: #176b36;
+}
+
+.error {
+    display: block;
+    background: #fde8e8;
+    color: #a32323;
+}
+
+.links {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.links a {
+    color: #174b9a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 23px 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="Gemini-logo.png" class="logo" alt="Gemini Logo">
+
+    <h1>Gemini ရာထူးဝင်ခွင့်သင်တန်း</h1>
+
+    <p class="subtitle">Student Registration Form</p>
+
+    <form id="registerForm">
+
+        <label>Full Name</label>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Phone Number</label>
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <label>Telegram Username</label>
+        <input
+            type="text"
+            id="telegram"
+            placeholder="@username"
+            required
+        >
+
+        <label>Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="At least 8 characters"
+            minlength="8"
+            required
+        >
+
+        <label>Confirm Password</label>
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" id="registerBtn">
+            Register Now
+        </button>
+
+    </form>
+
+    <div id="message" class="message" role="status"></div>
+
+    <div class="links">
+        Already have an account?
+        <a href="login.html">Login Here</a>
+        <br>
+        <a href="index.html">Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+
+// ========================================
+// SUPABASE CONFIGURATION
+// ========================================
+
+const SUPABASE_URL =
+    "https://rzkrgljyeeevsbnzazkf.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_pk4fS3JWVA7Wuzldc564_Q_SKZeM_dT";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// ========================================
+// REGISTRATION
+// ========================================
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const registerBtn = document.getElementById("registerBtn");
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    message.className = "message";
+    message.textContent = "";
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const telegram = document.getElementById("telegram").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!name || !email || !phone || !telegram || !password) {
+        showMessage("Please complete all fields.", "error");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+    }
+
+    registerBtn.disabled = true;
+    registerBtn.textContent = "Registering...";
+
+    try {
+
+        const { data, error } = await supabaseClient.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+                data: {
+                    name: name,
+                    phone: phone,
+                    telegram: telegram
+                }
+            }
+
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (data.user) {
+
+            if (data.session) {
+                await supabaseClient.auth.signOut();
+            }
+
+            form.reset();
+
+            showMessage(
+                "Registration successful! Your account is now PENDING ADMIN APPROVAL. " +
+                "If email confirmation is enabled, please check your email and confirm your address. " +
+                "You can log in after your account has been approved.",
+                "success"
+            );
+
+        } else {
+
+            showMessage(
+                "Registration submitted. Please check your email.",
+                "success"
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        showMessage(
+            error.message || "Registration failed. Please try again.",
+            "error"
+        );
+
+    } finally {
+
+        registerBtn.disabled = false;
+        registerBtn.textContent = "Register Now";
+
+    }
+
+});
+
+// ========================================
+// MESSAGE FUNCTION
+// ========================================
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+    message.className = "message " + type;
+
+}
+
+</script>
+
+</body>
+</html>
