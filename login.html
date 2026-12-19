@@ -1,47 +1,54 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Student Login | Gemini UCSB</title>
+<title>Login | Gemini ရာထူးဝင်ခွင့်သင်တန်း</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #e8f0ff, #f4f7fb);
+    background: linear-gradient(135deg, #eaf1ff, #f8faff);
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 20px;
 }
 
-.login-container {
+.container {
     background: white;
     width: 100%;
     max-width: 420px;
     padding: 35px;
     border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    box-shadow: 0 8px 35px rgba(0,0,0,0.09);
 }
 
 .logo {
-    text-align: center;
-    font-size: 42px;
-    margin-bottom: 12px;
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
 }
 
-h2 {
+h1 {
+    color: #173b78;
+    font-size: 23px;
     text-align: center;
-    color: #173b75;
     margin-bottom: 8px;
 }
 
@@ -54,15 +61,15 @@ h2 {
 
 label {
     display: block;
-    margin-bottom: 7px;
     font-weight: bold;
-    color: #333;
+    font-size: 14px;
+    margin-bottom: 8px;
 }
 
 input {
     width: 100%;
     padding: 13px;
-    border: 1px solid #ddd;
+    border: 1px solid #d6dce5;
     border-radius: 8px;
     margin-bottom: 18px;
     font-size: 15px;
@@ -70,13 +77,13 @@ input {
 
 input:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: #2863c5;
 }
 
 button {
     width: 100%;
     padding: 14px;
-    background: #1d4ed8;
+    background: #174b9a;
     color: white;
     border: none;
     border-radius: 8px;
@@ -86,68 +93,95 @@ button {
 }
 
 button:hover {
-    background: #173b75;
+    background: #10366f;
 }
 
 button:disabled {
-    opacity: 0.6;
+    background: #899bb8;
     cursor: not-allowed;
 }
 
 .message {
-    margin-top: 15px;
-    text-align: center;
+    display: none;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 18px;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    display: block;
+    background: #fde8e8;
+    color: #a32323;
+}
+
+.success {
+    display: block;
+    background: #e5f7eb;
+    color: #176b36;
 }
 
 .links {
     text-align: center;
     margin-top: 22px;
     font-size: 14px;
+    line-height: 2;
 }
 
 .links a {
-    color: #1d4ed8;
+    color: #174b9a;
+    font-weight: bold;
     text-decoration: none;
 }
 
-.back {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
-    color: #777;
-    font-size: 13px;
-    text-decoration: none;
+.links a:hover {
+    text-decoration: underline;
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="login-container">
+<div class="container">
 
-    <div class="logo">🎓</div>
+    <img
+        src="Gemini-logo.png"
+        class="logo"
+        alt="Gemini Logo"
+    >
 
-    <h2>Gemini ရာထူးဝင်ခွင့်သင်တန်း</h2>
+    <h1>Gemini ရာထူးဝင်ခွင့်သင်တန်း</h1>
 
-    <p class="subtitle">Student Login Portal</p>
+    <p class="subtitle">
+        Student & Admin Login
+    </p>
 
     <form id="loginForm">
 
-        <label for="email">Email Address</label>
+        <label for="email">
+            Email Address
+        </label>
+
         <input
             type="email"
             id="email"
             placeholder="Enter your email"
+            autocomplete="username"
             required
         >
 
-        <label for="password">Password</label>
+        <label for="password">
+            Password
+        </label>
+
         <input
             type="password"
             id="password"
             placeholder="Enter your password"
+            autocomplete="current-password"
             required
         >
 
@@ -155,78 +189,353 @@ button:disabled {
             Login
         </button>
 
-        <div class="message" id="message"></div>
-
     </form>
 
-    <div class="links">
-        Don't have an account?
-        <a href="register.html">Register Here</a>
-    </div>
+    <div
+        id="message"
+        class="message"
+        role="status"
+        aria-live="polite"
+    ></div>
 
-    <a href="index.html" class="back">
-        ← Back to Homepage
-    </a>
+    <div class="links">
+
+        <a href="register.html">
+            Create New Account
+        </a>
+
+        <br>
+
+        <a href="index.html">
+            Back to Home
+        </a>
+
+    </div>
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
+// ========================================
+// 1. SUPABASE CONFIGURATION
+// ========================================
+
+const SUPABASE_URL =
+    "https://rzkrgljyeeevsbnzazkf.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_pk4fS3JWVA7Wuzldc564_Q_SKZeM_dT";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+// ========================================
+// 2. HTML ELEMENTS
+// ========================================
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const loginBtn =
+    document.getElementById("loginBtn");
+
+const message =
+    document.getElementById("message");
+
+
+// ========================================
+// 3. DISPLAY MESSAGE
+// ========================================
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className =
+        "message " + type;
+
+}
+
+
+// ========================================
+// 4. LOGIN SYSTEM
+// ========================================
+
+loginForm.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        message.className = "message";
+
+        const email =
+            document.getElementById("email")
+                .value.trim();
+
+        const password =
+            document.getElementById("password")
+                .value;
+
+        loginBtn.disabled = true;
+
+        loginBtn.textContent =
+            "Logging in...";
+
+        try {
+
+            // STEP 1: AUTHENTICATION
+
+            const {
+                data: authData,
+                error: authError
+            } = await supabaseClient.auth.signInWithPassword({
+
+                email: email,
+
+                password: password
+
+            });
+
+            if (authError) {
+
+                throw authError;
+
+            }
+
+            const user = authData.user;
+
+            if (!user) {
+
+                throw new Error(
+                    "Unable to verify your account."
+                );
+
+            }
+
+
+            // STEP 2: GET PROFILE
+
+            const {
+                data: profile,
+                error: profileError
+            } = await supabaseClient
+
+                .from("profiles")
+
+                .select(
+                    "id, email, name, is_admin, status"
+                )
+
+                .eq("id", user.id)
+
+                .single();
+
+
+            if (profileError || !profile) {
+
+                await supabaseClient.auth.signOut();
+
+                throw new Error(
+                    "Account profile not found. Please contact the administrator."
+                );
+
+            }
+
+
+            // STEP 3: ADMIN LOGIN
+
+            if (profile.is_admin === true) {
+
+                if (profile.status !== "approved") {
+
+                    await supabaseClient.auth.signOut();
+
+                    throw new Error(
+                        "Admin account is not approved."
+                    );
+
+                }
+
+                showMessage(
+                    "Admin login successful. Opening dashboard...",
+                    "success"
+                );
+
+                window.location.replace(
+                    "admin.html"
+                );
+
+                return;
+
+            }
+
+
+            // STEP 4: STUDENT APPROVAL
+
+            if (profile.status !== "approved") {
+
+                await supabaseClient.auth.signOut();
+
+                if (profile.status === "pending") {
+
+                    throw new Error(
+                        "Your account is waiting for administrator approval."
+                    );
+
+                }
+
+                if (profile.status === "rejected") {
+
+                    throw new Error(
+                        "Your registration has been rejected. Please contact the administrator."
+                    );
+
+                }
+
+                throw new Error(
+                    "Your account is not approved. Please contact the administrator."
+                );
+
+            }
+
+
+            // STEP 5: STUDENT LOGIN SUCCESS
+
+            showMessage(
+                "Login successful. Opening Student Dashboard...",
+                "success"
+            );
+
+            window.location.replace(
+                "student-dashboard.html"
+            );
+
+            return;
+
+
+        } catch (error) {
+
+            console.error(
+                "Login Error:",
+                error
+            );
+
+            showMessage(
+                error.message ||
+                "Login failed. Please try again.",
+                "error"
+            );
+
+        } finally {
+
+            loginBtn.disabled = false;
+
+            loginBtn.textContent = "Login";
+
+        }
+
+    }
 );
 
-const loginForm = document.getElementById("loginForm");
-const loginBtn = document.getElementById("loginBtn");
-const message = document.getElementById("message");
 
-loginForm.addEventListener("submit", async function(e) {
+// ========================================
+// 5. CHECK EXISTING SESSION
+// ========================================
 
-    e.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    loginBtn.disabled = true;
-    loginBtn.textContent = "Logging in...";
-    message.textContent = "";
+async function checkExistingSession() {
 
     try {
 
-        const { data, error } =
-            await supabaseClient.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
+        const {
+            data,
+            error
+        } = await supabaseClient.auth.getSession();
 
-        if (error) throw error;
+        if (error) {
 
-        message.style.color = "green";
-        message.textContent = "Login successful! Checking account...";
+            console.error(error);
 
-        // Approval checking will be connected
-        // after creating the student database.
+            return;
 
-        window.location.href = "index.html";
+        }
+
+        if (!data.session) {
+
+            return;
+
+        }
+
+        const user = data.session.user;
+
+        const {
+            data: profile,
+            error: profileError
+        } = await supabaseClient
+
+            .from("profiles")
+
+            .select(
+                "id, is_admin, status"
+            )
+
+            .eq("id", user.id)
+
+            .single();
+
+        if (profileError || !profile) {
+
+            await supabaseClient.auth.signOut();
+
+            return;
+
+        }
+
+        if (profile.status !== "approved") {
+
+            await supabaseClient.auth.signOut();
+
+            return;
+
+        }
+
+        if (profile.is_admin === true) {
+
+            window.location.replace(
+                "admin.html"
+            );
+
+        } else {
+
+            window.location.replace(
+                "student-dashboard.html"
+            );
+
+        }
 
     } catch (error) {
 
-        message.style.color = "red";
-        message.textContent = error.message;
-
-    } finally {
-
-        loginBtn.disabled = false;
-        loginBtn.textContent = "Login";
+        console.error(
+            "Session Check Error:",
+            error
+        );
 
     }
 
-});
+}
+
+
+// ========================================
+// 6. INITIALIZE
+// ========================================
+
+checkExistingSession();
+
 </script>
 
 </body>
