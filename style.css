@@ -1302,3 +1302,36 @@ img {
         gap: 22px;
     }
 }
+
+/* =====================================
+   MOBILE NAVBAR FINAL FIX
+===================================== */
+
+@media screen and (max-width: 767px) {
+
+    .navbar {
+        position: static !important;
+        top: auto !important;
+        bottom: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 10px 12px !important;
+        gap: 8px !important;
+        overflow: visible !important;
+    }
+
+    body {
+        padding-top: 0 !important;
+    }
+
+    /* Hide admin controls from top navbar */
+    .navbar .admin-controls,
+    .navbar .admin-panel,
+    .navbar #adminControls,
+    .navbar #adminPanel {
+        display: none !important;
+    }
+}
+
