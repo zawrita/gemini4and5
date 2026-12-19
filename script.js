@@ -1,20 +1,44 @@
 
 /* =====================================
    GK ACADEMY - MAIN SCRIPT
+   SUPABASE ACCESS CONTROL
    ADMIN MODE + STUDENT MODE
 ===================================== */
 
 const QUESTIONS_PER_CHAPTER = 20;
 const TOTAL_CHAPTERS = 40;
 
+// =====================================
+// SUPABASE SETTINGS
+// =====================================
+
+const SUPABASE_URL =
+    "https://rzkrgljyeeevsbnzazkf.supabase.co";
+
+// ထိုနေရာတွင် မိမိ၏ Publishable Key ထည့်ပါ။
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// =====================================
 // ADMIN SETTINGS
-// Change this password before using Admin Mode.
-// This is a convenience password, NOT secure authentication.
+// =====================================
+
+// Convenience password only.
+// Production တွင် Supabase Admin authentication သုံးရန်လိုသည်။
 const ADMIN_PASSWORD = "GKADMIN2026";
 
 let isAdmin = false;
+let userStatus = "guest";
+let currentUser = null;
 
+// =====================================
 // HTML ELEMENTS
+// =====================================
+
 const chapterScreen = document.getElementById("chapter-screen");
 const quizScreen = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
@@ -46,7 +70,10 @@ const wrongCount = document.getElementById("wrong-count");
 const earnedXP = document.getElementById("earned-xp");
 const reviewArea = document.getElementById("review-area");
 
+// =====================================
 // QUIZ VARIABLES
+// =====================================
+
 let currentChapter = 1;
 let currentQuestionIndex = 0;
 let score = 0;
@@ -54,9 +81,91 @@ let answered = false;
 let incorrectAnswers = [];
 let xpEarnedThisAttempt = 0;
 
+// =====================================
 // STUDENT PROGRESS
+// =====================================
+
 let completedChapters = [];
 let totalXP = 0;
+
+// =====================================
+// ACCOUNT ACCESS
+// =====================================
+
+function getChapterAccessLimit() {
+
+    if (isAdmin) return TOTAL_CHAPTERS;
+
+    if (userStatus === "approved") {
+        return TOTAL_CHAPTERS;
+    }
+
+    // Guest and Pending
+    return 3;
+}
+
+function isUnlocked(chapterNumber) {
+
+    if (
+        !Number.isInteger(Number(chapterNumber)) ||
+        chapterNumber < 1 ||
+        chapterNumber > TOTAL_CHAPTERS
+    ) {
+        return false;
+    }
+
+    return Number(chapterNumber) <= getChapterAccessLimit();
+}
+
+// =====================================
+// LOAD CURRENT USER
+// =====================================
+
+async function loadCurrentUser() {
+
+    try {
+
+        const {
+            data: { user },
+            error
+        } = await supabaseClient.auth.getUser();
+
+        if (error) throw error;
+
+        currentUser = user;
+
+        if (!user) {
+
+            userStatus = "guest";
+
+            showChapterScreen();
+
+            return;
+        }
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("status")
+                .eq("id", user.id)
+                .single();
+
+        if (profileError) throw profileError;
+
+        userStatus = profile?.status || "pending";
+
+        showChapterScreen();
+
+    } catch (error) {
+
+        console.error("Account access error:", error);
+
+        userStatus = "guest";
+
+        showChapterScreen();
+
+    }
+}
 
 // =====================================
 // ADMIN CONTROLS
@@ -226,21 +335,6 @@ function getQuestions(chapterNumber) {
 }
 
 // =====================================
-// CHAPTER LOCK SYSTEM
-// =====================================
-
-function isUnlocked(chapterNumber) {
-
-    // ADMIN CAN ACCESS ALL 40 CHAPTERS
-    if (isAdmin) return true;
-
-    // STUDENT MODE
-    if (chapterNumber === 1) return true;
-
-    return completedChapters.includes(chapterNumber - 1);
-}
-
-// =====================================
 // DASHBOARD
 // =====================================
 
@@ -276,7 +370,7 @@ function renderChapters() {
         let status = "Start Chapter";
 
         if (completed) status = "Completed";
-        else if (!unlocked) status = "Locked";
+        else if (!unlocked) status = "🔒 Locked";
 
         if (isAdmin) {
             status = completed
@@ -335,7 +429,7 @@ function startChapter(chapterNumber) {
 
     if (!isUnlocked(chapterNumber)) {
 
-        alert("Complete the previous chapter first.");
+        alert("This chapter is locked. Please upgrade your account.");
 
         return;
     }
@@ -533,6 +627,7 @@ function finishChapter() {
         !completedChapters.includes(currentChapter);
 
     // ADMIN TESTING DOES NOT CHANGE STUDENT PROGRESS
+
     if (isAdmin) {
 
         xpEarnedThisAttempt = 0;
@@ -715,4 +810,5 @@ loadProgress();
 
 createAdminControls();
 
-showChapterScreen();
+loadCurrentUser();
+
