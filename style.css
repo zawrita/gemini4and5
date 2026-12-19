@@ -1,8 +1,8 @@
 
 /* ==================================================
    GEMINI ACADEMY
-   MOBILE-FIRST RESPONSIVE STYLESHEET
-   Navy Blue + Gold Theme
+   COMPLETE MOBILE-FIRST STYLESHEET
+   NAVY BLUE + GOLD THEME
 ================================================== */
 
 /* RESET */
@@ -19,19 +19,26 @@
     --blue-light: #eff6ff;
     --gold: #d6ad55;
     --gold-light: #f2d58c;
-    --green: #168653;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-dark: #b91c1c;
+    --red-light: #fee2e2;
     --white: #ffffff;
     --background: #f4f7fc;
     --text: #263449;
     --muted: #718096;
     --border: #e2e8f0;
-    --shadow: 0 8px 25px rgba(16, 35, 68, 0.08);
+    --shadow: 0 8px 25px rgba(16,35,68,0.08);
     --radius: 16px;
 }
 
+/* BASE */
+
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 20px;
 }
 
 body {
@@ -62,7 +69,7 @@ img {
 }
 
 /* ==================================================
-   NAVIGATION
+   NAVBAR
 ================================================== */
 
 .navbar {
@@ -75,10 +82,9 @@ img {
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 1000;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
 }
 
 .logo {
@@ -102,7 +108,7 @@ img {
 }
 
 .logo-text small {
-    color: #ffffff;
+    color: white;
     font-size: 11px;
 }
 
@@ -113,7 +119,7 @@ img {
 }
 
 .main-navigation a {
-    color: #ffffff;
+    color: white;
     font-size: 14px;
     font-weight: 600;
     transition: 0.2s;
@@ -124,7 +130,7 @@ img {
 }
 
 .navbar-info {
-    color: #ffffff;
+    color: white;
     font-size: 14px;
     white-space: nowrap;
 }
@@ -150,7 +156,7 @@ img {
 
 .login-btn {
     color: var(--navy);
-    background: #ffffff;
+    background: white;
 }
 
 .register-btn {
@@ -165,32 +171,29 @@ img {
 .container {
     width: 100%;
     max-width: 1250px;
-    margin: 0 auto;
+    margin: auto;
     padding: 28px 24px 55px;
 }
 
 /* ==================================================
-   HERO SECTION
+   HERO
 ================================================== */
 
 .hero-section {
     min-height: 390px;
     padding: 55px;
     border-radius: 22px;
-    background: linear-gradient(135deg, #102344, #193963);
-    color: #ffffff;
+    background: linear-gradient(135deg,#102344,#193963);
+    color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 35px;
     overflow: hidden;
-    position: relative;
 }
 
 .hero-content {
     max-width: 700px;
-    position: relative;
-    z-index: 1;
 }
 
 .hero-label {
@@ -202,7 +205,7 @@ img {
 }
 
 .hero-content h1 {
-    font-size: clamp(27px, 4vw, 43px);
+    font-size: clamp(27px,4vw,43px);
     line-height: 1.4;
     margin-bottom: 18px;
 }
@@ -231,7 +234,6 @@ img {
     border-radius: 9px;
     font-weight: 700;
     font-size: 14px;
-    transition: 0.2s;
 }
 
 .hero-primary-button {
@@ -240,22 +242,14 @@ img {
 }
 
 .hero-secondary-button {
-    color: #ffffff;
+    color: white;
     border: 1px solid rgba(255,255,255,0.6);
-}
-
-.hero-primary-button:hover,
-.hero-secondary-button:hover {
-    transform: translateY(-2px);
 }
 
 .hero-logo {
     width: 210px;
     height: 210px;
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .hero-logo img {
@@ -274,23 +268,22 @@ img {
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 20px;
 }
 
 .dashboard-card {
+    min-width: 0;
     padding: 25px;
-    background: var(--white);
+    background: white;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     transition: 0.25s;
-    min-width: 0;
 }
 
 .dashboard-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(16, 35, 68, 0.13);
 }
 
 .dashboard-icon {
@@ -331,13 +324,13 @@ img {
 }
 
 /* ==================================================
-   PROGRESS CARD
+   PROGRESS
 ================================================== */
 
 .progress-card {
     margin-top: 28px;
     padding: 25px;
-    background: var(--white);
+    background: white;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
@@ -360,7 +353,6 @@ img {
     color: var(--blue);
     font-size: 13px;
     font-weight: 700;
-    white-space: nowrap;
 }
 
 .section-label {
@@ -383,7 +375,7 @@ img {
     width: 0%;
     height: 100%;
     border-radius: 30px;
-    background: linear-gradient(90deg, var(--blue), #38a3ff);
+    background: linear-gradient(90deg,var(--blue),#38a3ff);
     transition: width 0.4s ease;
 }
 
@@ -427,7 +419,6 @@ img {
     border-radius: 30px;
     font-size: 12px;
     font-weight: 800;
-    white-space: nowrap;
 }
 
 #access-notice {
@@ -441,11 +432,9 @@ img {
 
 .chapter-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 18px;
 }
-
-/* Supports common chapter card class names */
 
 .chapter-card,
 .chapter-item,
@@ -454,10 +443,10 @@ img {
 .chapter-grid > button {
     min-width: 0;
     padding: 20px;
-    background: var(--white);
+    background: white;
     border: 1px solid var(--border);
     border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(16, 35, 68, 0.05);
+    box-shadow: 0 4px 15px rgba(16,35,68,0.05);
     transition: 0.2s;
 }
 
@@ -468,7 +457,6 @@ img {
 .chapter-grid > button:hover {
     border-color: var(--gold);
     transform: translateY(-3px);
-    box-shadow: var(--shadow);
 }
 
 .chapter-card h3,
@@ -537,7 +525,7 @@ img {
 
 .quiz-card {
     padding: 32px;
-    background: var(--white);
+    background: white;
     border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow: var(--shadow);
@@ -550,7 +538,9 @@ img {
     margin: 15px 0 25px;
 }
 
-/* QUIZ OPTIONS */
+/* ==================================================
+   QUIZ OPTIONS
+================================================== */
 
 #options-container {
     display: flex;
@@ -558,30 +548,81 @@ img {
     gap: 12px;
 }
 
-#options-container button,
-#options-container label,
-.option,
-.option-btn {
+/* NORMAL OPTION BUTTON */
+
+#options-container .option-button {
     width: 100%;
     text-align: left;
     padding: 14px 16px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: #ffffff;
+    background: white;
     color: var(--text);
     font-size: 15px;
     line-height: 1.5;
-    transition: 0.2s;
+    transition: background-color 0.2s,border-color 0.2s;
 }
 
-#options-container button:hover,
-.option:hover,
-.option-btn:hover {
+#options-container .option-button:hover:not(:disabled) {
     border-color: var(--blue);
     background: var(--blue-light);
 }
 
-/* BUTTONS */
+/* ==================================================
+   CORRECT ANSWER - GREEN
+   MUST OVERRIDE NORMAL BUTTON STYLES
+================================================== */
+
+#options-container .option-button.correct,
+#options-container .option-button.correct:disabled,
+#options-container .option-button.correct:hover {
+    background: #16a34a !important;
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+    border: 2px solid #15803d !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    cursor: default !important;
+    box-shadow: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ==================================================
+   WRONG ANSWER - RED
+================================================== */
+
+#options-container .option-button.wrong,
+#options-container .option-button.wrong:disabled,
+#options-container .option-button.wrong:hover {
+    background: #dc2626 !important;
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border: 2px solid #b91c1c !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    cursor: default !important;
+    box-shadow: none !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ALL DISABLED OPTIONS */
+
+#options-container .option-button:disabled {
+    opacity: 1 !important;
+    cursor: default !important;
+}
+
+/* OTHER OPTION BUTTONS */
+
+#options-container .option-button:not(.correct):not(.wrong):disabled {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* ==================================================
+   PRIMARY BUTTON
+================================================== */
 
 .primary-button {
     display: block;
@@ -589,7 +630,7 @@ img {
     padding: 14px 20px;
     margin-top: 22px;
     background: var(--navy);
-    color: #ffffff;
+    color: white;
     border: none;
     border-radius: 10px;
     font-size: 15px;
@@ -606,7 +647,9 @@ img {
     cursor: not-allowed;
 }
 
-/* FEEDBACK */
+/* ==================================================
+   FEEDBACK
+================================================== */
 
 .feedback-box {
     margin-top: 20px;
@@ -625,6 +668,24 @@ img {
     font-size: 14px;
 }
 
+/* CORRECT FEEDBACK */
+
+.feedback-box.correct-feedback {
+    background: #dcfce7 !important;
+    background-color: #dcfce7 !important;
+    border-left: 5px solid #16a34a !important;
+    color: #166534 !important;
+}
+
+/* WRONG FEEDBACK */
+
+.feedback-box.wrong-feedback {
+    background: #fee2e2 !important;
+    background-color: #fee2e2 !important;
+    border-left: 5px solid #dc2626 !important;
+    color: #991b1b !important;
+}
+
 /* ==================================================
    RESULT SCREEN
 ================================================== */
@@ -636,7 +697,7 @@ img {
 
 .result-card {
     padding: 35px;
-    background: #ffffff;
+    background: white;
     border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow: var(--shadow);
@@ -680,7 +741,7 @@ img {
 
 .result-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 12px;
     margin: 25px 0;
 }
@@ -705,12 +766,60 @@ img {
 }
 
 /* ==================================================
+   ADMIN BUTTON COLORS
+================================================== */
+
+.approve-btn,
+.approve-button,
+.btn-success,
+.success-btn,
+.accept-btn {
+    background: #168653 !important;
+    color: white !important;
+    border-color: #168653 !important;
+}
+
+.reject-btn,
+.delete-btn,
+.delete-button,
+.btn-danger,
+.danger-btn {
+    background: #dc2626 !important;
+    color: white !important;
+    border-color: #dc2626 !important;
+}
+
+.approve-btn:hover,
+.approve-button:hover,
+.btn-success:hover {
+    background: #116b42 !important;
+}
+
+.reject-btn:hover,
+.delete-btn:hover,
+.btn-danger:hover {
+    background: #b91c1c !important;
+}
+
+/* REVIEW COLORS */
+
+.review-correct {
+    color: #168653 !important;
+    font-weight: 700 !important;
+}
+
+.review-wrong {
+    color: #dc2626 !important;
+    font-weight: 700 !important;
+}
+
+/* ==================================================
    FOOTER
 ================================================== */
 
 .site-footer {
     background: var(--navy);
-    color: #ffffff;
+    color: white;
     padding: 40px 5% 18px;
 }
 
@@ -758,7 +867,7 @@ img {
 }
 
 .contact-links a {
-    color: #ffffff;
+    color: white;
     font-size: 14px;
 }
 
@@ -777,7 +886,7 @@ img {
 }
 
 /* ==================================================
-   TABLET - 768px to 1024px
+   TABLET
 ================================================== */
 
 @media (max-width: 1024px) {
@@ -809,33 +918,41 @@ img {
     }
 
     .chapter-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3,minmax(0,1fr));
     }
 }
 
 /* ==================================================
-   MOBILE - MAX 767px
+   MOBILE
 ================================================== */
 
 @media (max-width: 767px) {
 
     html {
-        scroll-padding-top: 135px;
+        scroll-padding-top: 15px;
     }
 
     body {
         font-size: 14px;
+        padding-top: 0;
     }
 
-    /* MOBILE NAVIGATION */
+    /* MOBILE NAVBAR */
 
     .navbar {
-        position: relative;
-        min-height: auto;
-        padding: 12px 15px;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 12px;
+        position: static !important;
+        top: auto !important;
+        min-height: 0;
+        height: auto;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .logo {
+        align-self: flex-start;
     }
 
     .logo img {
@@ -857,8 +974,6 @@ img {
     }
 
     .main-navigation {
-        grid-column: 1 / -1;
-        grid-row: 2;
         width: 100%;
         display: flex;
         overflow-x: auto;
@@ -878,7 +993,6 @@ img {
     }
 
     .auth-buttons {
-        grid-column: 1 / -1;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 9px;
@@ -957,7 +1071,7 @@ img {
     }
 
     .dashboard-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 10px;
     }
 
@@ -1053,10 +1167,10 @@ img {
         line-height: 1.7;
     }
 
-    /* MOBILE CHAPTER GRID */
+    /* CHAPTER GRID */
 
     .chapter-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 10px;
     }
 
@@ -1122,13 +1236,29 @@ img {
         gap: 9px;
     }
 
-    #options-container button,
-    #options-container label,
-    .option,
-    .option-btn {
+    #options-container .option-button {
         padding: 12px;
         font-size: 13px;
         line-height: 1.6;
+    }
+
+    /* Keep correct/wrong colors on mobile */
+    #options-container .option-button.correct,
+    #options-container .option-button.correct:disabled,
+    #options-container .option-button.correct:hover {
+        background: #16a34a !important;
+        color: white !important;
+        border: 2px solid #15803d !important;
+        opacity: 1 !important;
+    }
+
+    #options-container .option-button.wrong,
+    #options-container .option-button.wrong:disabled,
+    #options-container .option-button.wrong:hover {
+        background: #dc2626 !important;
+        color: white !important;
+        border: 2px solid #b91c1c !important;
+        opacity: 1 !important;
     }
 
     .primary-button {
@@ -1228,7 +1358,7 @@ img {
 }
 
 /* ==================================================
-   SMALL PHONES - MAX 380px
+   SMALL PHONES
 ================================================== */
 
 @media (max-width: 380px) {
@@ -1298,181 +1428,7 @@ img {
     }
 
     .chapter-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(4,minmax(0,1fr));
         gap: 22px;
     }
 }
-
-
-/* =====================================
-   FINAL MOBILE NAVBAR FIX
-===================================== */
-
-@media screen and (max-width: 767px) {
-
-    .navbar {
-        position: static !important;
-        top: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        height: auto !important;
-        min-height: 0 !important;
-        padding: 10px 12px !important;
-        gap: 8px !important;
-    }
-
-    html {
-        scroll-padding-top: 15px !important;
-    }
-
-    body {
-        padding-top: 0 !important;
-    }
-
-    /* Admin controls */
-    .navbar .admin-controls,
-    .navbar .admin-panel,
-    .navbar #adminControls,
-    .navbar #adminPanel {
-        display: none !important;
-    }
-}
-
-/* =====================================
-   RESTORE GREEN AND RED COLORS
-===================================== */
-
-:root {
-    --green: #168653;
-    --red: #dc2626;
-}
-
-/* GREEN BUTTONS */
-
-.approve-btn,
-.approve-button,
-.btn-success,
-.success-btn,
-.accept-btn {
-    background: #168653 !important;
-    color: #ffffff !important;
-    border-color: #168653 !important;
-}
-
-/* RED BUTTONS */
-
-.reject-btn,
-.delete-btn,
-.delete-button,
-.btn-danger,
-.danger-btn {
-    background: #dc2626 !important;
-    color: #ffffff !important;
-    border-color: #dc2626 !important;
-}
-
-/* HOVER */
-
-.approve-btn:hover,
-.approve-button:hover,
-.btn-success:hover {
-    background: #116b42 !important;
-}
-
-.reject-btn:hover,
-.delete-btn:hover,
-.btn-danger:hover {
-    background: #b91c1c !important;
-}
-
-
-/* =====================================
-   GEMINI ACADEMY
-   RESTORE QUIZ GREEN & RED COLORS
-===================================== */
-
-/* CORRECT ANSWER - GREEN */
-
-#options-container .option-button.correct {
-    background: #dcfce7 !important;
-    color: #166534 !important;
-    border: 2px solid #16a34a !important;
-    font-weight: 700 !important;
-}
-
-/* WRONG ANSWER - RED */
-
-#options-container .option-button.wrong {
-    background: #fee2e2 !important;
-    color: #991b1b !important;
-    border: 2px solid #dc2626 !important;
-    font-weight: 700 !important;
-}
-
-/* DISABLED OPTIONS */
-
-#options-container .option-button:disabled {
-    opacity: 1 !important;
-    cursor: default !important;
-}
-
-/* CORRECT FEEDBACK */
-
-.feedback-box.correct-feedback {
-    background: #dcfce7 !important;
-    border-left: 5px solid #16a34a !important;
-    color: #166534 !important;
-}
-
-/* WRONG FEEDBACK */
-
-.feedback-box.wrong-feedback {
-    background: #fee2e2 !important;
-    border-left: 5px solid #dc2626 !important;
-    color: #991b1b !important;
-}
-
-/* REVIEW CORRECT */
-
-.review-correct {
-    color: #168653 !important;
-    font-weight: 700 !important;
-}
-
-/* REVIEW WRONG */
-
-.review-wrong {
-    color: #dc2626 !important;
-    font-weight: 700 !important;
-}
-
-
-/* ANSWER BUTTON COLORS */
-
-#options-container .option-button.correct,
-.option-button.correct {
-    background-color: #16a34a !important;
-    color: #ffffff !important;
-    border: 2px solid #15803d !important;
-}
-
-#options-container .option-button.wrong,
-.option-button.wrong {
-    background-color: #dc2626 !important;
-    color: #ffffff !important;
-    border: 2px solid #b91c1c !important;
-}
-
-/* Keep colors after clicking */
-#options-container .option-button.correct:disabled {
-    background-color: #16a34a !important;
-    color: #ffffff !important;
-    opacity: 1 !important;
-}
-
-#options-container .option-button.wrong:disabled {
-    background-color: #dc2626 !important;
-    color: #ffffff !important;
-    opacity: 1 !important;
-}
-
